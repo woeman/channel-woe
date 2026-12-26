@@ -4,7 +4,8 @@
 (() => {
   let show = null;
   try { show = window.parent !== window && window.parent.agoraShow; } catch { /* another site's frame */ }
-  if (!show || new URLSearchParams(location.search).get('mode') !== 'shallows') return; // the show plays the open game only
+  const mode = new URLSearchParams(location.search).get('mode') || '';
+  if (!show || mode !== 'shallows' && !(show.saga && /^(saga|boss-)/.test(mode))) return; // the open game, or a Saga match that watch-saga.js is showing
   const memory = seed => {
     const kept = new Map(Object.entries(seed));
     return {getItem: k => kept.has(String(k)) ? kept.get(String(k)) : null, setItem: (k, v) => { kept.set(String(k), String(v)); },

@@ -19,6 +19,6 @@
 <div id="card"><span class="pic"></span><span class="words"><b></b><i></i></span></div>
 <div id="cap"><b></b></div>
 <div id="fade"></div>
-<script type="module" src="js/agora/watch-show.js"></script>
+<script type="module">import(/^saga-/.test(new URLSearchParams(location.search).get('style') || '') ? './js/agora/watch-saga.js' : './js/agora/watch-show.js');</script>
 </body>
 </html>

@@ -23,7 +23,7 @@
     { id: 'mise', name: 'Mise', line: 'Two restaurants, one long night', wow: 3, native: true, path: 'index.html', query: '',
       styles: [['margine', 'White tablecloths, harbour lights', 16], ['pronto', 'A full house on Friday', 6], ['after', 'After closing', 5], ['dream', 'The orca has a booking', 3.5]] },
     { id: 'agora', name: 'Agora', line: 'Philosophers settle it in the arena', wow: 3, native: true, path: 'bestiary/modes/watch.html', query: '',
-      styles: [['persia', 'Persia', 30], ['places', 'Every arena', 8], ['mesopotamia', 'Mesopotamia', 30], ['finals', 'Last fights', 8], ['arabia', 'Arabia', 18]] },
+      styles: [['saga-persia', 'The Saga of Persia', 31], ['persia', 'Persia', 30], ['places', 'Every arena', 8], ['saga-mesopotamia', 'The Saga of Mesopotamia', 31], ['mesopotamia', 'Mesopotamia', 30], ['finals', 'Last fights', 8], ['arabia', 'Arabia', 18]] },
     { id: 'orbit', name: 'Orbit', line: 'Something out there is listening', wow: 3, native: true, path: 'index.html', query: '',
       styles: [['long', 'The long watch', 22], ['guns', 'All guns', 2.5], ['dark', 'In the dark', 2.5], ['patrol', 'Patrol', 2.5]] },
     { id: 'pharmageddon', name: 'Pharmageddon', line: 'The pharmacist will see you now', wow: 3, native: true, path: 'watch.html', query: '',
