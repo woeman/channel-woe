@@ -1,0 +1,256 @@
+/* Saga (Middle East / Water act): the tide chip, the flooded square, rain on wild rounds and the surge as the tide rises.
+   Everything here is placeholder dressing in the Sundering's teal and gold until the ChatGPT concept art lands. */
+.chipx.tide{display:inline-flex;align-items:center;gap:5px;color:#bfe9f2;border-color:#3d8fa3}
+.chipx.tide.high{color:#e9fbff;border-color:#7fd6e8;box-shadow:0 0 10px #2fb4d466}
+/* the Black Land's fields, on the flat board */
+.chipx.field{display:inline-flex;align-items:center;gap:5px;color:#f3dfa6;border-color:#a98a3c}
+#floor .field-sq{position:absolute;pointer-events:none;box-sizing:border-box;border:1px solid #d9b45a;border-radius:3px;background:repeating-linear-gradient(92deg,#c79a3c66 0 3px,#4d5a2066 3px 7px)}
+#floor .flood{position:absolute;pointer-events:none;box-sizing:border-box;border:1px solid #7fd6e880;border-radius:3px;
+  background:repeating-linear-gradient(170deg,#1f8fae55 0 5px,#0e5a7044 5px 10px);box-shadow:inset 0 0 10px #47c6e266}
+#sagaWater{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#sagaWater[hidden]{display:none}
+/* Two sheets of rain, each slid whole by the graphics card. Moving a background instead repaints the full screen every frame,
+   and it used to do so in every round, dry ones too. */
+#sagaWater .rain{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+#sagaWater .rain::before,#sagaWater .rain::after{content:'';position:absolute;inset:-340px 0 0 0}
+#sagaWater .rain::before{right:-60px;background:repeating-linear-gradient(104deg,transparent 0 13px,#bfe6f02e 13px 14px,transparent 14px 31px) 0 0/140px 260px}
+#sagaWater .rain::after{right:-60px;background:repeating-linear-gradient(98deg,transparent 0 21px,#d8f3fa22 21px 22px,transparent 22px 47px) 0 0/190px 330px}
+#sagaWater.raining .rain{opacity:.85}
+#sagaWater.raining .rain::before{animation:sagaRainNear .55s linear infinite}
+#sagaWater.raining .rain::after{animation:sagaRainFar .55s linear infinite}
+@keyframes sagaRainNear{to{transform:translate3d(-46px,260px,0)}}
+@keyframes sagaRainFar{to{transform:translate3d(-38px,330px,0)}}
+#sagaWater .surge{position:absolute;left:0;right:0;bottom:0;height:0;opacity:0;
+  background:linear-gradient(to top,#0b4b5ccc,#1a8fa866 70%,#9fe7f499 calc(100% - 2px),transparent)}
+#sagaWater.rising .surge{animation:sagaSurge 2.6s ease-in-out}
+@keyframes sagaSurge{0%{height:0;opacity:0}35%{height:62%;opacity:1}70%{height:58%;opacity:.8}100%{height:0;opacity:0}}
+.calm #sagaWater .rain::before,.calm #sagaWater .rain::after,.calm #sagaWater .surge{animation:none!important}
+@media (prefers-reduced-motion:reduce){#sagaWater .rain::before,#sagaWater .rain::after{animation:none!important}#sagaWater.rising .surge{animation:none}}
+/* The carried champion: its scars on the token, and the choice on the results screen */
+.u .scar{position:absolute;left:50%;top:1px;transform:translateX(-50%);z-index:3;padding:1px 3px 1px 1px;border-radius:4px;background:#1a0b0bd9;font:700 13px/1 Georgia,serif;letter-spacing:-1px;color:#ff8f78;text-shadow:0 1px 2px #000,0 0 3px #000}
+.selection-actions .veteran{align-self:center;padding:0 8px;color:#f0c5a8;font-size:13px;white-space:nowrap}
+#box .travel{padding:14px 18px 12px;border-top:1px solid #857150;background:#101a30}
+#box .travel h3{margin:0 0 10px;font:600 24px/1.1 'Cormorant Garamond',Georgia,serif;color:#ffe2a9}
+#box .travel-row{display:flex;gap:10px;overflow-x:auto;padding:3px 3px 8px}
+#box .travel-row button{flex:none;width:74px;padding:0;background:none;border:0;color:#cdd6ea;cursor:pointer;touch-action:manipulation}
+#box .travel-row .chron-face,#box .travel-row i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 6px;box-sizing:border-box;border-radius:50%;border:2px solid #6d6247;background:#121c30;font-style:normal}
+#box .travel-row small{display:block;margin-top:2px;color:#f2c879;font-size:12px}
+#box .travel-row b{display:block;font:600 13px/1.15 Inter,system-ui,sans-serif}
+#box .travel-row [aria-pressed=true] :is(.chron-face,i){border-color:#ffd98a;box-shadow:0 0 0 2px #ffd98a66,0 0 14px #ffbf5c88}
+#box .travel-row [aria-pressed=true] b{color:#ffe2a9}
+#box .travel p{margin:4px 0 0;font-size:15px;line-height:1.4}
+/* gold held back for the carried champion's upkeep */
+#shopbar .gold em{font:600 11px/1 Inter,system-ui,sans-serif;font-style:normal;color:#f0b49a;white-space:nowrap;margin-left:4px}
+/* a carried champion still outside, and platinum, the fourth star */
+.chipx b{font-weight:inherit}
+#strip .chipx.waits{display:inline-flex;align-items:center;gap:6px;border-style:dashed;color:#f2d49a;cursor:pointer}
+#strip .waits .chron-face{position:relative;flex:none;width:24px;height:24px;border-radius:50%;overflow:hidden}
+#strip .waits .chron-face :is(img,svg){width:100%;height:100%;object-fit:cover}
+@media(max-width:820px) and (orientation:portrait){#strip:has(.waits,.tide) .chipx:not(.round,[data-k=oasis],.walls) b{display:none}body:has(#sel:not([hidden])) .at-tip{visibility:hidden}#game #shopbar .gold:has(em){flex-wrap:wrap;align-content:center}#game #shopbar .gold em{flex-basis:100%;margin:0;font-size:10px;text-align:center}}
+.u.plat .disc,#box .travel-row .plat .chron-face{filter:grayscale(.85) brightness(1.18) contrast(1.05);border-color:#e6f4ff;box-shadow:0 0 0 2px #dff0ff88,0 0 12px #bfe2ff99}
+.u.plat .st,#box .travel-row .plat small{color:#e6f4ff;text-shadow:0 0 6px #8fcaff}
+/* Encounters III to V: the Tablet, the gate, the vault's price and the Code */
+.chipx .ic,.pl .holds .ic{width:16px;height:16px;flex:none;vertical-align:-3px}
+#strip .chipx:is(.tablet,.gate){display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+#strip .chipx.tablet.mine{border-color:#f3d58c;box-shadow:0 0 10px #f3b84a66}
+.pl .holds{position:absolute;right:0;top:0;z-index:3;font-style:normal;line-height:0;filter:drop-shadow(0 0 4px #000)}
+.choice .price{color:#ffb3a0!important}
+.choice .pic.code{color:#f3d58c;background:radial-gradient(circle,#3a4a5e,#10161f)}
+#box .relic-row{display:flex;flex-wrap:wrap;gap:10px;padding:3px 3px 8px}
+#box .relic-row button{flex:none;width:78px;padding:0;background:none;border:0;color:#cdd6ea;cursor:pointer;touch-action:manipulation}
+#box .relic-row .chron-face{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 6px;box-sizing:border-box;border-radius:50%;border:2px solid #6d6247;overflow:hidden}
+#box .relic-row small{display:block;margin-top:2px;color:#f2c879;font-size:12px}
+#box .relic-row b{display:block;font:600 13px/1.15 Inter,system-ui,sans-serif}
+#box .relic-row [aria-pressed=true] .chron-face{border-color:#ffd98a;box-shadow:0 0 0 2px #ffd98a66,0 0 14px #ffbf5c88}
+.emb{width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}
+.emb path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.choice .pic .emb{width:34px;height:34px;color:#f0cf86;filter:drop-shadow(0 1px 1px #000)}
+.u .rel .emb{width:16px;height:16px;padding:1px;border-radius:50%;background:#0b1428e0;color:#ffe2a0}
+.at-ic .emb{width:26px;height:26px;color:#f0cf86}
+.choice .carries{display:flex;align-items:center;gap:6px;font-style:normal;color:#ffe6b5}
+.choice .carries .relic-art{width:28px;height:28px;flex:none;border-radius:5px}
+#strip .chipx.law b{display:inline-block;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+@media(max-width:560px){.choices.two{grid-template-columns:1fr 1fr}.choices.two .choice{padding:8px;gap:8px}.choices.two .pic{width:42px;height:42px}.choices.two .choice b{font-size:13px}.choices.two .choice :is(i,span:not(.pic)){font-size:13px}}
+.at-medal .emb{width:58px;height:58px;color:#f0cf86}.at-i .emb{width:20px;height:20px;color:#f0cf86}
+.at-tip .at-ic{letter-spacing:-.18em;font-size:26px;white-space:nowrap}
+@media (max-height:550px) and (orientation:landscape){#shopbar .gold em{position:absolute;left:50%;top:100%;translate:-50% -9px;font-size:8px!important;line-height:1;white-space:nowrap;margin:0}#shopbar .gold{position:relative}}
+/* The finale: the curtain between acts, the sea chip, and the other you */
+#act{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:20px;box-sizing:border-box;text-align:center;color:#e8dcbd;background:radial-gradient(ellipse 70% 55% at 50% 45%,#0b2b33,#030d12 75%);cursor:pointer;touch-action:manipulation}
+#act.on{display:grid;animation:actIn .4s ease both}
+#act.off{display:grid;pointer-events:none;animation:actOut .7s ease both}
+@keyframes actIn{from{opacity:0}}
+@keyframes actOut{to{opacity:0;visibility:hidden}}
+#act em{display:block;margin-bottom:14px;font:italic 600 clamp(20px,5.4vw,28px)/1.1 'Cormorant Garamond',Georgia,serif;color:#9fd3d8}
+#act .act-lamps{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,2.6vw,22px);height:clamp(110px,25vh,230px)}
+#act .act-lamps img{height:72%;width:auto;filter:grayscale(.85) brightness(.38)}
+#act .act-lamps img.lit{filter:none}
+#act .act-lamps img.now{height:100%;animation:actLamp 1.4s ease .3s both}
+@keyframes actLamp{0%{filter:grayscale(.85) brightness(.38)}60%{filter:brightness(1.5)}100%{filter:none}}
+#act small{display:block;margin-top:16px;font:600 clamp(15px,4vw,19px)/1 Cinzel,Georgia,serif;letter-spacing:.14em;color:#c9a869}
+#act h2{margin:8px 0 10px;font:500 clamp(30px,8.4vw,58px)/1.05 Cinzel,Georgia,serif;color:#f6e6bd}
+#act p{margin:0 auto;text-wrap:balance;max-width:32ch;font:500 clamp(18px,4.8vw,24px)/1.3 'Cormorant Garamond',Georgia,serif;color:#d6e6e2}
+@media (max-height:480px){#act .act-lamps{height:84px}#act em{margin-bottom:6px}#act small{margin-top:8px}#act h2{margin:4px 0 6px;font-size:32px}#act p{max-width:none}}
+@media (prefers-reduced-motion:reduce){#act.on,#act .act-lamps img.now{animation:none}}
+.chipx.tide.sea{color:#fff;border-color:#ff9d7a;background:#0d4a55}
+#strip .chipx.gate.mine{border-color:#f3d58c;box-shadow:0 0 10px #f3b84a66}
+.sentinel.shade :is(img,svg){filter:grayscale(1) brightness(.42) contrast(1.25) sepia(.5) hue-rotate(140deg) saturate(1.6)}
+@media(max-width:820px) and (orientation:portrait){body.finale #strip .chipx:not(.round,.gate) b{display:none}body.finale #strip .chipx.gate b{display:inline}}
+body:has(#act.on) .at-tip{visibility:hidden}
+@media(max-width:820px) and (orientation:portrait){body.finale .top .back :is(.back-of,.back-to){display:none}}
+#box .travel-row button{scroll-margin-bottom:96px}
+
+/* the strip's chips when there are more than fit: words go first, then the rest wait behind "+2" (view.js fitStrip) */
+#strip .chipx[hidden]{display:none}
+#strip.tight .chipx:not(.round,.gate,[data-k=oasis],.walls) b,#strip.tight :is([data-k=oasis],.walls) i{display:none}
+#strip .chipx.more{padding-inline:7px;color:#ffe3ad;font-weight:700}
+#box .in-force{display:grid;gap:6px;margin:4px 0 12px}
+#box .in-force button{display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 12px;border:1px solid #af997966;border-radius:8px;background:#0a162bb0;color:#f3e4cf;text-align:left;cursor:pointer}
+#box .in-force button :is(img,svg,.chron-face){flex:none;width:30px;height:30px;border-radius:50%;object-fit:cover}
+#box .in-force small{display:block;margin-top:2px;color:#b9cbe0;font-size:13px}
+#strip .waits{position:relative}
+#strip .waits::after{content:"";position:absolute;inset:-7px -3px}
+@media(max-height:520px){.top .back .back-of{display:none}.top .back{white-space:nowrap}html[data-nocturne] #game #shopbar .btn:not(.fight){letter-spacing:-.02em;padding-inline:0}}
+
+/* The Saga's story (saga-story.js): the curtain before a match, the scene on the results, and the same words on the Saga map */
+#tale{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;color:#e8dcbd;background:radial-gradient(ellipse 70% 55% at 50% 45%,#0b2b33,#030d12 75%)}
+#tale.africa{background:radial-gradient(ellipse 70% 55% at 50% 45%,#3a2210,#0f0703 75%)}
+#tale.open{align-items:end;background:linear-gradient(#030d1200 25%,#030d12d9 62%,#030d12f5)}
+#tale.on{animation:actIn .5s ease both}
+#tale.off{pointer-events:none;animation:actOut .7s ease both}
+#tale .tale-in{width:min(100%,620px)}
+#tale .tale-lamps{display:flex;justify-content:center;gap:clamp(4px,1.6vw,14px);height:clamp(84px,19vh,190px)}
+#tale .tale-lamps img{height:100%;width:auto;min-width:0}
+#tale .tale-lamps .giant{border:1px solid #c9a86988;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 20%}
+#tale.open .tale-lamps{display:none}
+#tale small{display:block;margin-top:14px;font:600 clamp(15px,4vw,19px)/1 Cinzel,Georgia,serif;letter-spacing:.14em;color:#c9a869}
+#tale h2{margin:8px 0 12px;font:500 clamp(30px,8.4vw,54px)/1.05 Cinzel,Georgia,serif;color:#f6e6bd;text-shadow:0 2px 8px #000}
+#tale .begin{min-width:190px;min-height:50px;margin-top:18px;padding:10px 26px;color:#2a1a06;background:linear-gradient(#f3d897,#c99a4a);border:1px solid #ffe9b5;border-radius:4px;cursor:pointer;font:600 19px/1.2 Cinzel,Georgia,serif;letter-spacing:.03em;touch-action:manipulation}
+#tale .begin:disabled{color:#cfc3a4;background:#1c1a14;border-color:#6f6a55}
+/* over the first court nothing else shows until the scene is done */
+body:has(#tale.open.on) :is(#game,.top,#ov3,#cnt3,.b3-cams){visibility:hidden!important}
+body:has(#tale.open.on) :is(#arena3d,#gl3){visibility:visible}
+.say{margin:0 auto;max-width:34em;text-wrap:pretty;font:500 clamp(20px,5.2vw,25px)/1.34 'Cormorant Garamond',Georgia,serif;color:#eef0e4}
+.unabridged summary{display:inline-flex;align-items:center;min-height:44px;color:#c9b88f;font:italic 600 16px/1.2 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none}
+.unabridged summary::-webkit-details-marker{display:none}
+.unabridged>div{max-width:36em;margin:2px auto 0;padding:14px 18px;text-align:left;color:#e9dcc0;background:#00000052;border:1px solid #c9a86944;border-radius:4px}
+.unabridged h4{margin:0 0 8px;font:600 16px/1.25 Cinzel,Georgia,serif;color:#f0cf86}
+.unabridged p{margin:0 0 9px!important;max-width:none!important;font:500 18px/1.4 'Cormorant Garamond',Georgia,serif!important}
+.unabridged p:last-child{margin:0!important}
+#box .tale-after{padding:16px 18px 6px;border-top:1px solid #857150;text-align:center;background:#0c1a26}
+#box .tale-after .say{margin:0 auto;font:500 21px/1.34 'Cormorant Garamond',Georgia,serif;color:#eef0e4;text-align:center}
+@media (max-height:480px){#tale .tale-lamps{display:none}#tale small{margin-top:0}#tale h2{font-size:30px;margin:4px 0 8px}#tale .say{font-size:19px}#tale .begin{margin-top:8px;min-height:44px}}
+@media (prefers-reduced-motion:reduce){#tale.on,#tale.off{animation:none}#tale.off{display:none}}
+body:has(#tale.on) :is(.at-tip,#sagaWater){visibility:hidden}
+
+/* The Endless Descent (js/agora/descent.js) */
+#act .pit{width:clamp(130px,30vh,240px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #c9a869;-webkit-mask-image:linear-gradient(#000 55%,#0003);mask-image:linear-gradient(#000 55%,#0003)}
+@media (max-height:480px){#act .pit{width:96px}}
+html[data-arena-theme] #game.descent #lobby::before,#game.descent #lobby::before{content:"Below"!important}
+html[data-arena-theme] .descent #strip .round::before{content:none!important}
+#game.descent #lobby .pl.veil{grid-column:1/-1;grid-row:2/-1;font-style:italic}
+.house-rule{padding:8px 12px;border-left:2px solid #c9a869;background:#c9a8691f;text-align:left}
+.strange-list>div{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 4px;border-bottom:1px solid #c9a86933}
+.strange-list>div>span{flex:1;min-width:0}
+.strange-list b,.strange-list small{display:block}
+.strange-list .emb{color:#f0cf86;flex:none;width:32px;height:32px}
+.last-team{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.last-team>span{width:52px;text-align:center}
+.last-team small{display:block;color:#f0cf86;font-size:11px}
+.res.deep .held{margin-top:14px}
+
+/* The Salt Road (js/agora/market.js): palm-fibre mats on the sand, goods on them, gold beside them */
+.market{text-align:center}
+.market>p{max-width:36em;margin-inline:auto;text-wrap:pretty}
+.market .stall{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:14px 0}
+.market .stall.four{grid-template-columns:repeat(4,1fr)}
+.market :is(.mat-of,.pile,.your-mat){position:relative;box-sizing:border-box;color:#f7ead0;border:0;border-radius:3px;
+  background:repeating-linear-gradient(90deg,#0000 0 5px,#2a160833 5px 6px),repeating-linear-gradient(0deg,#d9b27a14 0 3px,#1a0d0433 3px 6px),linear-gradient(#7a4f24,#523214);
+  box-shadow:inset 0 0 0 3px #3a2310,inset 0 0 0 4px #b98a4d66,inset 0 0 26px #1a0c0299,0 5px 12px #0008}
+.market :is(.mat-of,.pile){padding:12px 8px 10px;min-height:44px;cursor:pointer;font:500 13px/1.25 Inter,system-ui,sans-serif;touch-action:manipulation;transition:filter .15s,transform .15s}
+.market :is(.mat-of,.pile):hover{filter:brightness(1.12)}
+.market :is(.mat-of,.pile):active{transform:translateY(1px)}
+.market .mat-of[disabled]{opacity:.38;cursor:default;filter:none}
+.market .mat-of.on{box-shadow:inset 0 0 0 3px #3a2310,inset 0 0 0 4px #ffd98a,inset 0 0 26px #1a0c0266,0 0 0 2px #ffd98a,0 6px 16px #000a}
+.market .goods{position:relative;display:block;width:76px;height:76px;margin:0 auto 7px}
+.market .face{display:block;width:100%;height:100%;box-sizing:border-box;overflow:hidden;border-radius:50%;border:2px solid #d9b27a;background:#120e0a;box-shadow:0 5px 9px #000a}
+.market .face :is(img,canvas,svg){display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 20%;transform:scale(1.16)}
+.market .goods em{position:absolute;inset:auto 0 -4px;font:700 13px/1 system-ui;color:#ffe08a;text-shadow:0 0 3px #000,0 1px 3px #000}
+.market b{display:block;font:600 14px/1.2 Cinzel,Georgia,serif;color:#ffeec4}
+.market small{display:block;margin-top:2px;font-size:12px;color:#e2cda6}
+.market .carries{display:flex;align-items:center;justify-content:center;gap:5px;margin:5px 0 3px;font-size:12px;color:#ffe6b5}
+.market .carries .relic-art{width:22px;height:22px;flex:none;border-radius:4px}
+.market .your-mat{width:150px;margin:12px auto;padding:14px 10px 10px}
+.market .your-mat .goods{width:104px;height:104px}
+.market .piles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto 12px}
+.market .piles{grid-auto-flow:column;grid-auto-columns:1fr;grid-template-columns:none}
+.market .pile{background:radial-gradient(ellipse at 50% 38%,#d8b27a40,#0000 70%),linear-gradient(#7a5c36,#543a1e);box-shadow:inset 0 0 24px #1a0c0288,0 5px 12px #0008}
+.market .pile.most{box-shadow:inset 0 0 0 1px #ffd98a88,inset 0 0 24px #1a0c0288,0 5px 12px #0008}
+.market .pile i{display:block;margin-top:4px;font-style:normal;font-size:12px;color:#ffb3a0}
+.market .heap{display:block;width:min(100%,118px);margin:0 auto 4px;filter:drop-shadow(0 2px 2px #0008)}
+.market .laid .heap{width:70px;margin:4px auto 0}
+.market .bid{margin:0 auto 10px;max-width:460px}
+.market .bid p{margin:0 0 4px;font-size:15px}
+.market .bid .no{color:#ffb3a0}
+.market .scale{display:flex;align-items:center;justify-content:center;gap:16px}
+.market .scale .btn{min-width:48px;min-height:48px;font-size:24px!important}
+.market .piles{align-items:stretch}.market .pile{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.market .scale span{width:118px}.market .scale span b{font-size:17px}
+.market .row{justify-content:center}
+#strip .chipx.market-day{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+@media(max-width:560px){
+  .market .stall{grid-template-columns:repeat(3,1fr);gap:8px}
+  .market .stall.four{grid-template-columns:1fr 1fr}
+  .market .goods{width:62px;height:62px}.market .your-mat{width:122px;margin:8px auto}.market .your-mat .goods{width:84px;height:84px}
+  .market .mat-of{padding:10px 6px 8px}
+}
+@media(max-height:480px){.market .goods{width:50px;height:50px}.market .your-mat{display:none}.market .stall{margin:8px 0}.market .scale .heap{width:70px}}
+#strip :is([data-k=oasis],.walls) i{font-style:normal}
+/* the Last Pool: the squares on the flat board, and the count at the water over a fight */
+#floor .pool-sq,#floor .bank-sq{position:absolute;pointer-events:none;box-sizing:border-box}
+#floor .pool-sq{border-radius:12px;background:radial-gradient(ellipse at 40% 30%,#3e8f93,#0f3b44 70%);box-shadow:inset 0 0 12px #021a20}
+#floor .bank-sq{border:1px solid #6fc4c455;background:#2c7f8429}
+#tally{position:fixed;z-index:42;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 12px;
+  padding:7px 18px 8px;border:1px solid #7fb9bd80;border-radius:12px;background:#0a1518d9;color:#e6f4f2;pointer-events:none;text-align:center;transition:border-color .25s}
+#tally b{font:700 28px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:#b8cdd0;transition:color .25s}
+#tally b.ours{text-align:right}#tally b.theirs{text-align:left}
+#tally svg{width:26px;height:26px;color:#8fd3d6}
+#tally small{grid-column:1/-1;font:600 13px/1.3 var(--ui);color:#cfdedd;white-space:nowrap}
+#tally[data-side=A]{border-color:#59b4ff}#tally[data-side=A] .ours{color:#7cc6ff}
+#tally[data-side=B]{border-color:#ff7b68}#tally[data-side=B] .theirs{color:#ff9281}
+@media (max-width:760px){body:has(#tally) .deed.theirs{top:calc(82px + env(safe-area-inset-top))}}
+/* the House of Stone: walls on the flat board, and the button that lays one */
+.chipx.walls{display:inline-flex;align-items:center;gap:5px;color:#ead9bd;border-color:#8d7a5c}
+.chipx.walls.high{border-color:#f0cf8f;box-shadow:0 0 10px #d9a85a80}
+#floor .wall-sq{position:absolute;pointer-events:none;box-sizing:border-box;border:2px solid #2b2218;border-radius:4px;
+  background:repeating-linear-gradient(0deg,#0000 0 10px,#2b2218 10px 12px),repeating-linear-gradient(90deg,#8b7a62 0 17px,#2b2218 17px 19px)}
+#floor .lay-wall{position:absolute;z-index:3;left:50%;bottom:calc(238px + env(safe-area-inset-bottom));transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 18px 8px 13px;
+  border:1px solid #d9b777;border-radius:23px;background:#1a130bd9;color:#fbeccd;font:600 16px/1 var(--ui);cursor:pointer;white-space:nowrap}
+#floor .lay-wall svg{width:25px;height:25px}
+#floor .lay-wall[aria-pressed=true]{border-color:#4fc2ff;color:#dff3ff}
+#floor .lay-wall:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (orientation:portrait){#floor .lay-wall{bottom:auto;top:44%}}
+/* the finale offers both at once: side by side, or one above the other on a tall screen. Its front row can also stand further up. */
+#floor:has([data-lay]) [data-tomb]{transform:translateX(5px)}
+#floor:has([data-tomb]) [data-lay]{transform:translateX(calc(-100% - 5px))}
+@media (min-height:600px) and (orientation:landscape){body:has([data-k=line]) #floor .lay-wall{bottom:auto;top:53%}}
+@media (orientation:portrait){#floor:has([data-tomb]) [data-lay]{transform:translateX(-50%)}#floor:has([data-lay]) [data-tomb]{transform:translateX(-50%);margin-top:-54px}}
+/* the Sealed Door (js/agora/tomb.js): the hole in the floor, its place on the bench, and the neighbours' */
+.chipx.tomb{display:inline-flex;align-items:center;gap:5px;color:#ead9bd;border-color:#8d7a5c;cursor:pointer}
+.chipx.tomb.high{border-color:#f0cf8f;box-shadow:0 0 10px #d9a85a80}
+.chipx.tomb i{font-style:normal}
+.tomb.market :is(.mat-of,.your-mat){background:radial-gradient(ellipse at 50% 30%,#c79a5a3d,#0000 70%),linear-gradient(#4a3a28,#2a1f15);box-shadow:inset 0 0 0 1px #c9a66d66,inset 0 0 22px #0009,0 4px 10px #0007}
+.tomb.market .mat-of.on{box-shadow:inset 0 0 0 1px #ffd98a,inset 0 0 22px #0006,0 0 0 2px #ffd98a,0 6px 16px #000a}
+.tomb .risk{color:#f0c9a8}
+.tomb .other-tombs{max-width:460px;margin:12px auto 0;text-align:left}
+.tomb .other-tombs h3{margin:0 0 6px;font:600 14px/1.3 Cinzel,Georgia,serif;color:#e9d3a6}
+.tomb .other-tombs p{display:flex;align-items:center;gap:10px;margin:0 0 7px;text-align:left}
+.tomb .other-tombs .face{position:relative;flex:none;width:38px;height:38px}
+.tomb .other-tombs small{font-size:13px;line-height:1.35}
+#bench .slot.buried>button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;overflow:hidden}
+#bench .slot.buried :is(img,canvas,svg){width:100%;height:100%;object-fit:cover;filter:grayscale(.85) sepia(.35) brightness(.5)}
+#bench .slot.buried b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;color:#ffe3ad;text-shadow:0 0 6px #000,0 1px 3px #000}
+
+/* the Horizon: the line across the middle */
+.chipx.line{display:inline-flex;align-items:center;gap:5px;color:#ffe9c4;border-color:#c79a55;cursor:pointer}
+.chipx.line.mine{border-color:#ffc65c;box-shadow:0 0 10px #ffb03a80}
+.chipx.line.lost{color:#ffd0c0;border-color:#e0603c}

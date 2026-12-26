@@ -1,0 +1,88 @@
+/* The inner frame caps the amount of vertical crop on wide shop banners.
+   Use the native dimensions of each plate, including square rank paintings. */
+.art:has(.painting),.fart:has(.painting),.pic:has(.painting){position:relative;overflow:hidden}
+.painting{
+  display:block;position:absolute;inset:0;overflow:hidden;isolation:isolate;
+  pointer-events:none;container-type:size;
+  background:
+    linear-gradient(90deg,#05070e99,transparent 32% 68%,#05070e99),
+    repeating-linear-gradient(45deg,#d4b47916 0 1px,transparent 1px 9px),
+    repeating-linear-gradient(-45deg,#d4b47916 0 1px,transparent 1px 9px),
+    radial-gradient(ellipse,#3d3640,#121824 72%);
+}
+.painting .mount{
+  display:block;position:absolute;inset:0;margin:auto;overflow:hidden;
+  max-width:calc(var(--limit) * 100cqh);container-type:size;
+  mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent);
+}
+/* Override cutout sizing used by the board, stats and unit tokens. The
+   painted surface must keep its aspect ratio even in a very shallow slot. */
+.painting .mount img.card-source, #box .painting .mount img.card-source{
+  display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;object-fit:cover;object-position:var(--eye-x) var(--eye-y);transform:none;filter:none;
+}
+@supports(width:1cqh){
+  .painting .mount img.card-source, #box .painting .mount img.card-source{
+    --plate:max(100cqw,calc(100cqh * var(--ratio)));
+    width:calc(var(--plate) * var(--zoom));
+    height:calc(var(--plate) * var(--zoom) / var(--ratio));
+    inset:50% auto auto 50%;
+    /* Centre the eyes horizontally, just above the midline vertically.
+       Stop when either edge reaches the frame, including for off-axis heads. */
+    transform:translate(
+      clamp(calc(50cqw - 100%),calc(0% - var(--eye-x)),-50cqw),
+      clamp(calc(50cqh - 100%),calc(-5cqh - var(--eye-y)),-50cqh)
+    );
+  }
+}
+/* Inline so even an offline first visit has a finished card back. Keep the
+   artwork hidden until its own decode succeeds. No face under another face. */
+.painting .mount img.card-source:not(.ready){opacity:0}
+.painting .mount:not(:has(.ready))::before{
+  content:"";position:absolute;inset:0;margin:auto;
+  width:56%;height:66%;max-width:60cqh;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' stroke='%23bda370' fill='none'%3E%3Ccircle cx='50' cy='50' r='35' stroke-opacity='.7'/%3E%3Ccircle cx='50' cy='50' r='31' stroke-dasharray='1 3'/%3E%3Cpath d='M50 3L86 50 50 97 14 50ZM50 9L57 43 91 50 57 57 50 91 43 57 9 50 43 43Z' fill='%23141a26'/%3E%3Cpath d='M50 21L55 45 50 50 45 55 50 79 55 55 50 50 45 45Z' fill='%23bda370'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23121a26'/%3E%3Ccircle cx='50' cy='50' r='2' fill='%23e3cc96'/%3E%3C/svg%3E");
+}
+.painting::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(0deg,#06060c99,transparent 20%),radial-gradient(ellipse at 50% 43%,transparent 48%,#0607136b);
+  box-shadow:inset 0 0 0 1px #f3d49b2b,inset 0 -3px 9px #06081555;
+}
+.offer.art:has(.painting){width:min(100%,350px);height:auto;aspect-ratio:1.6;border:1px solid #dbb47888;border-radius:10px 3px}
+@media(max-width:600px){
+  :is(#shop,#cards) .card .art{min-height:52px}
+  #cards .card .cn{overflow-wrap:anywhere;text-align:center;white-space:normal;font:600 clamp(10px,2.85vw,13px)/1.15 system-ui;padding-inline:1px}
+}
+/* A distinct silhouette for each high tier, even with colour turned off. */
+[data-tier="4"]{--metal:#d7a7ff;--alloy:#7646ad;--stone:#f8eaff;--crown:polygon(0 0,34% 16%,50% 66%,66% 16%,100% 0,73% 64%,50% 100%,27% 64%)}
+[data-tier="5"]{--metal:#ffd878;--alloy:#ba6221;--stone:#fff6c5}
+[data-tier]:not([data-tier="1"],[data-tier="2"],[data-tier="3"],[data-tier="4"],[data-tier="5"]){--metal:#ff9860;--alloy:#bc2921;--stone:#ffe997}
+:is(#shop,#cards,#heroes,.cxg) [data-tier]:not([data-tier="1"],[data-tier="2"],[data-tier="3"]){
+  border-color:var(--metal);background:linear-gradient(150deg,color-mix(in srgb,var(--alloy) 47%,#081424),#0a1524 75%);
+}
+:is(#shop,#cards,#heroes,.cxg) [data-tier]:not([data-tier="1"],[data-tier="2"],[data-tier="3"]) .art{
+  border-bottom:2px solid var(--metal);
+}
+[data-tier]:not([data-tier="1"],[data-tier="2"],[data-tier="3"]) .art::after{
+  content:"";pointer-events:none;position:absolute;z-index:2;left:50%;bottom:-1px;
+  width:32%;height:clamp(8px,1.5dvh,14px);transform:translateX(-50%) rotate(180deg);
+  clip-path:var(--crown,polygon(0 0,16% 11%,7% 74%,35% 38%,50% 100%,65% 38%,93% 74%,84% 11%,100% 0));
+  background:linear-gradient(105deg,var(--alloy),var(--stone) 28%,var(--metal) 49%,var(--alloy) 50%,var(--stone) 76%,var(--metal))
+}
+[data-tier] .painting::after{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px var(--metal,transparent),inset 0 -12px 18px -12px var(--alloy,transparent);
+  background:linear-gradient(115deg,transparent 40%,var(--stone,transparent) 50%,transparent 60%) no-repeat 100% 0 / 300% 100%;
+  opacity:.65
+}
+#shop .card[data-tier] .pr:not(.down,.up){
+  background:linear-gradient(155deg,var(--stone,#ffedb5),var(--metal,#ffd478));box-shadow:0 1px 5px #070514ad;
+}
+#shop .card[data-tier]:disabled{opacity:.78}
+#shop .card[data-tier]:disabled .pr{background:#253043;color:#f6e8ce;outline:1px solid #fae6bf88}
+#shop .card:focus-visible{outline:2px solid #ffefb2;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  [data-tier]:is(:focus-visible,:hover) .painting::after{transition:background-position .68s ease-out;background-position:0 0}
+  [data-tier] .painting{transition:scale .26s ease}
+  [data-tier]:not(:disabled):is(:focus-visible,:hover) .painting{scale:1.035}
+}
