@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><script>window.__TV_GAME="minuit";window.__TV_ROOT="./"</script><script src="../../shim/shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minuit</title>
+
+<meta name="theme-color" content="#15161c">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="claude:search" content="Minuit is a playable 3D stealth game prototype about Pépin, a black cat in Paris who is really a miserable Yorkshireman. He can't stand being spoken to in French and is trying to escape the country, but he keeps running into his owner and being carried home in disgust. You explore a Haussmann flat, sneak past the concierge, board a bus and pose in a mirror.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Oswald:wght@600;700&display=swap" crossorigin>
+<link rel="stylesheet" href="css/minuit.css">
+<link rel="stylesheet" href="css/mirror.css">
+<link rel="stylesheet" href="css/record.css">
+<link rel="stylesheet" href="css/duel.css">
+<link rel="stylesheet" href="css/easy.css">
+<link rel="stylesheet" href="css/show.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="look"></div>
+
+  <!-- in-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="den" aria-hidden="true"></div>
+    <div id="objective"><b></b><span></span></div>
+    <div id="tools">
+      <button id="bSubs" class="tool" title="English subtitles for the humans">EN</button>
+      <button id="bVoice" class="tool" title="Voices" aria-label="Voices"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg></button>
+      <button id="bMusic" class="tool" title="Music">♪</button>
+      <button id="bHelp" class="tool" title="Where next? (H)" aria-label="Where next?">?</button>
+      <button id="bPause" class="tool" title="Pause (Esc)">❚❚</button>
+    </div>
+    <div id="eye" aria-hidden="true"><svg viewBox="-6 -10 84 84"><clipPath id="eyeClip"><path d="M4 32 Q36 27 68 32 Q36 37 4 32Z"/></clipPath><path class="lid" d="M4 32 Q36 27 68 32 Q36 37 4 32Z"/><g clip-path="url(#eyeClip)"><rect class="fill" x="0" y="62" width="72" height="0"/><g class="ball"><circle class="iris" cx="36" cy="32" r="11"/><ellipse class="pupil" cx="36" cy="32" rx="2" ry="9"/></g></g><g class="marks"></g></svg><span class="word"></span></div>
+    <div id="lesson" role="status"><p></p><div><span></span><button id="bLesson">Skip this</button></div></div>
+    <div id="nudge" role="status"></div>
+    <div id="havoc" aria-hidden="true"><b></b><span></span></div>
+    <div id="doorRing"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="track"/><circle cx="20" cy="20" r="16" class="arc"/></svg><span>door</span></div>
+    <div id="duel" aria-live="polite">
+      <div class="side"><b>Pépin</b><i>Patience</i><div class="paws"></div></div>
+      <div class="side his"><b>Marcel</b><i>Dignity</i><div class="bars"><span></span><span></span><span></span><span></span></div></div>
+      <p class="card"><b></b><span></span></p>
+      <p class="tip"><kbd></kbd><span></span></p>
+    </div>
+    <div id="prompt"><kbd>E</kbd><span></span></div>
+    <div id="subs"><b class="who"></b><p class="fr"></p><p class="en"></p></div>
+    <div id="card" aria-hidden="true"><b></b><span></span></div>
+    <div id="watchBadge"><span>▶</span><button id="bTake">Take over</button></div>
+    <button id="skip"><kbd>Space</kbd> Skip</button>
+  </div>
+  <div id="won" role="status"></div>
+
+  <!-- touch controls -->
+  <div id="touch" class="hidden">
+    <div id="stick"><i>run</i><div id="knob"></div></div>
+    <div id="btns">
+      <button data-btn="stance">Stance</button>
+      <button data-btn="meow">Moan</button>
+      <button data-btn="act">Do it</button>
+      <button data-btn="sneak" aria-pressed="false">Sneak</button>
+      <button data-btn="dash">Dash</button>
+      <button data-btn="jump">Jump</button>
+    </div>
+  </div>
+
+  <!-- title -->
+  <section id="title">
+    <div class="brand">
+      <h1>Minuit</h1>
+      <p class="sub">Escape attempt no. <span class="no">47</span></p>
+    </div>
+    <nav>
+      <button id="bPlay" class="big">Play <small></small></button>
+      <button id="bWatch">Watch me play</button>
+      <button id="bMirror">The mirror</button>
+      <button id="bRecord">The record <small></small></button>
+    </nav>
+    <button id="bMore" aria-expanded="false" aria-controls="more"></button>
+    <div id="more">
+      <div id="plans" class="plans" role="radiogroup" aria-label="Which way out"></div>
+      <div class="nerve"><div role="radiogroup" aria-label="How hard the sneaking is"></div><span class="is"></span></div>
+    </div>
+    <p class="note">Prototype. Everyone in it speaks French, except the cat, who wishes they wouldn’t.</p>
+  </section>
+
+  <!-- mirror -->
+  <aside id="mirror" class="hidden">
+    <header>
+      <h2>The mirror</h2>
+      <div class="tabs" role="tablist">
+        <button data-tab="poses" class="sel" role="tab">Poses</button>
+        <button data-tab="looks" role="tab">Wardrobe</button>
+        <button data-tab="album" role="tab">Album</button>
+      </div>
+      <div class="acts">
+        <button id="bView" title="Change view (V)">Face on</button>
+        <button id="bFold" aria-label="Shrink the panel" title="Shrink">▾</button>
+        <button id="bMirrorOut">Back</button>
+      </div>
+    </header>
+    <div class="body">
+      <div id="poses" class="chips"></div>
+      <div id="looks" class="hidden"></div>
+      <div id="album" class="hidden"></div>
+      <p class="hint"><kbd>A</kbd><kbd>D</kbd> pose · <kbd>P</kbd> photo · <kbd>V</kbd> view · <kbd>I J K L</kbd> camera · <kbd>Esc</kbd> back</p>
+    </div>
+  </aside>
+
+  <div id="shutter">
+    <button id="snapped" class="mini"><img alt=""><span>In the album</span></button>
+    <button id="bShoot" aria-label="Take a photo" title="Take a photo (P)"></button>
+  </div>
+  <div id="flash" aria-hidden="true"></div>
+
+  <!-- a photo from the album, on its poster -->
+  <section id="snap" class="hidden">
+    <p class="name"></p>
+    <div class="poster" lang="fr">
+      <div class="pin"></div>
+      <h2></h2>
+      <div class="polaroid"><img alt=""><span class="date"></span></div>
+      <p class="desc"></p>
+      <p class="by"></p>
+      <p class="said"><span class="fr"></span><span class="en" lang="en-GB"></span></p>
+    </div>
+    <p class="mutter" lang="en-GB"></p>
+    <nav><button id="bPrev" aria-label="Previous photo">‹</button><button id="bNextPhoto" aria-label="Next photo">›</button><button id="bKeep">Save picture</button><button id="bGone">Bin it</button><button id="bShut" class="big">Back</button></nav>
+  </section>
+
+  <!-- caught: the lost-and-found photo -->
+  <section id="caught" class="hidden">
+    <div class="word" lang="fr">Trouvé</div>
+    <div class="board">
+      <div class="poster" lang="fr">
+        <div class="pin"></div>
+        <h2>Chat trouvé</h2>
+        <div class="polaroid"><img alt="Pépin, photographié au moment où on l'a trouvé"><span class="date"></span><div class="stamp">Rendu à son propriétaire</div></div>
+        <p class="desc">Noir, très bavard. Collier rouge. Répond au nom de <b>Pépin</b>.</p>
+        <p class="by"></p>
+        <p class="said"><span class="fr"></span><span class="en"></span></p>
+      </div>
+      <p class="mutter" lang="en-GB"></p>
+      <button id="bAgain">Have another go</button>
+    </div>
+  </section>
+
+  <!-- end -->
+  <section id="end" class="hidden">
+    <div class="card">
+      <div class="polaroid big"><img alt="Théo and Pépin on the sofa. Théo is delighted."><span class="date" lang="fr">Mon petit chou et moi</span></div>
+      <div class="txt">
+        <h2>Carried home</h2>
+        <p class="sub">Yorkshire remains some way off.</p>
+        <p id="havocEnd"></p>
+        <ul id="stats"></ul>
+        <ul id="gains"></ul>
+        <nav><button id="bNext" class="big">Next plan</button><button id="bReplay">Try again</button><button id="bEndRecord">The record</button><button id="bEndMirror">The mirror</button><button id="bMenu">Menu</button></nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- the record of his escapes -->
+  <section id="record" class="hidden" aria-label="The record">
+    <header>
+      <h2>The record</h2>
+      <div class="tabs" role="tablist">
+        <button data-tab="map" role="tab">Escapes</button>
+        <button data-tab="medals" role="tab">Medals</button>
+        <button data-tab="finds" role="tab">Bits of home</button>
+        <button data-tab="ledger" role="tab">Ledger</button>
+      </div>
+      <button id="bRecordOut">Back</button>
+    </header>
+    <div class="body">
+      <div id="recMap"></div><div id="recMedals"></div><div id="recFinds"></div><div id="recLedger"></div>
+    </div>
+  </section>
+
+  <!-- pause -->
+  <section id="pause" class="hidden">
+    <div class="panel"><h2>Pause</h2>
+      <button id="bResume" class="big">Carry on</button>
+      <button id="bRestart">Start this bit again</button>
+      <button id="bQuit">Menu</button>
+      <button id="bGuide" aria-pressed="true"></button>
+      <details class="how"><summary>Controls</summary>
+        <dl class="keysOnly"><dt><kbd>W A S D</kbd></dt><dd>walk</dd><dt>Mouse, <kbd>I J K L</kbd></dt><dd>camera</dd><dt><kbd>U O</kbd></dt><dd>zoom</dd><dt><kbd>Shift</kbd></dt><dd>hold to run</dd><dt><kbd>Space</kbd></dt><dd>jump</dd><dt><kbd>Q</kbd></dt><dd>dash</dd><dt><kbd>E</kbd></dt><dd>do it, slap</dd><dt><kbd>C</kbd></dt><dd>sneak on or off</dd><dt><kbd>M</kbd></dt><dd>meow, and they come to look</dd><dt><kbd>F</kbd></dt><dd>change stance</dd><dt><kbd>H</kbd></dt><dd>where next?</dd></dl>
+        <dl class="padOnly"><dt>Left stick</dt><dd>walk</dd><dt>Right stick</dt><dd>camera</dd><dt>A</dt><dd>jump</dd><dt>X</dt><dd>do it, slap</dd><dt>Right trigger</dt><dd>hold to run</dd><dt>Right bumper</dt><dd>dash</dd><dt>B</dt><dd>sneak on or off</dd><dt>Y</dt><dd>meow</dd><dt>Start</dt><dd>pause</dd></dl>
+        <p class="touchOnly">Left circle to walk, and push past its edge to run. Drag the picture to look round, pinch to zoom. The ? button shows where to go next.</p>
+      </details>
+      <h3>Sneaking</h3>
+      <div class="nerve"><div role="radiogroup" aria-label="How hard the sneaking is"></div><span class="is"></span></div>
+      <h3>Picture <span id="pace"></span></h3>
+      <div id="picks"></div>
+    </div>
+  </section>
+
+  <div id="fade"></div>
+  <div id="loading"><p>Minuit</p><span>Loading…</span></div>
+</div>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/install.js"></script>
+</body>
+</html>

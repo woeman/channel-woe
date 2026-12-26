@@ -1,0 +1,1 @@
+"serviceWorker"in navigator&&addEventListener("load",async()=>{try{await navigator.serviceWorker.register("sw.js");let{active:e}=await navigator.serviceWorker.ready;await document.fonts.ready,e.postMessage({keep:[location.href.split(/[?#]/)[0],...performance.getEntriesByType("resource").map(r=>r.name)]})}catch(e){console.warn("service worker",e)}});
