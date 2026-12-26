@@ -1,0 +1,155 @@
+/* The station page (index.html): a clean educational layout. The rules are scoped to
+   html[data-view=plain], which index.html always carries, so they win over research-deck.css. */
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The Notebook button at the top of the page. */
+.header-actions{position:absolute;right:clamp(4px,1.4vw,24px);top:50%;transform:translateY(-50%);z-index:2;display:flex;align-items:center;gap:8px}
+
+html[data-view=plain]{
+  --pv-bg:#0f1318;--pv-panel:#161b22;--pv-raised:#1e252e;--pv-hover:#26303b;--pv-line:#2e3843;
+  --pv-text:#e8edf2;--pv-muted:#a3afbc;--pv-accent:#6cb6ff;--pv-accent-bg:#1c3550;
+  --pv-sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --ink:var(--pv-text);--muted:var(--pv-muted);--metal:var(--pv-line);--base:var(--pv-panel);--well:var(--pv-bg);--panel:var(--pv-panel);
+  --accent:var(--pv-accent);--filter:none;--serif:var(--pv-sans);--mono:var(--pv-sans);--panel-mono:var(--pv-sans);
+  --patina:none;--crt-lines:none;--scene:none;--film-grain:none;--frame:var(--pv-line);--letter:var(--pv-text);
+  --brass:var(--pv-line);--phosphor:var(--pv-text);--glint:var(--pv-accent);--lamp:var(--pv-accent);--trim:var(--pv-line);--glass:var(--pv-bg);
+  background:var(--pv-bg);color-scheme:dark
+}
+html[data-view=plain] body{background:var(--pv-bg);color:var(--pv-text);font:16px/1.5 var(--pv-sans)}
+html[data-view=plain] .shell *{text-shadow:none!important}
+html[data-view=plain] .shell,html[data-view=plain] [data-theme] .shell{background:var(--pv-bg)!important;box-shadow:none!important;border:0!important;padding:0 clamp(8px,2vw,32px)}
+html[data-view=plain] .shell:after{display:none}
+
+/* Header. */
+html[data-view=plain] header{justify-content:flex-start;align-items:center;gap:16px;padding:14px 0!important;background:none!important;border:0!important;border-bottom:1px solid var(--pv-line)!important;box-shadow:none!important;overflow:visible;min-height:46px}
+html[data-view=plain] header:before,html[data-view=plain] header:after{display:none!important}
+
+html[data-view=plain] .header-actions{right:0}
+html[data-view=plain] .header-actions .field-journal-port{position:static;transform:none}
+html[data-view=plain] .field-journal-port{min-height:38px;padding:0 12px;border:1px solid var(--pv-line);border-radius:8px;background:var(--pv-raised);box-shadow:none;color:var(--pv-text);font:500 14px var(--pv-sans)}
+html[data-view=plain] .field-journal-port:hover{background:var(--pv-hover);color:var(--pv-text);border-color:var(--pv-line)}
+
+html[data-view=plain] .field-journal-port .field-book-mark{display:none}
+@media(max-width:740px){
+  
+  html[data-view=plain] .field-journal-port{font-size:13px;padding:0 10px;gap:0;min-width:0}
+}
+
+/* Station bar. */
+html[data-view=plain] .console-head{background:none;margin-top:14px;gap:8px}
+html[data-view=plain] .tabs,html[data-view=plain] .console-head .tabs{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:6px 14px!important}
+html[data-view=plain] .console-head .tabs .bay-label{font:600 11px/1.3 var(--pv-sans)!important;letter-spacing:.06em!important;color:var(--pv-muted)!important;padding:0 2px 4px}
+html[data-view=plain] .console-head .tabs .bay-label:after{background:var(--pv-line)}
+html[data-view=plain] .console-head .tab-bay:has([aria-selected=true]) .bay-label{color:var(--pv-text)!important}
+html[data-view=plain] .tabs button,html[data-view=plain] [data-theme] .tabs button{background:var(--pv-raised)!important;border:1px solid var(--pv-line)!important;border-radius:8px!important;box-shadow:none!important;color:var(--pv-text)!important;font:500 14px/1.2 var(--pv-sans)!important;letter-spacing:0!important;text-transform:none!important}
+html[data-view=plain] .tabs button:hover{background:var(--pv-hover)!important}
+html[data-view=plain] .tabs button[aria-selected=true],html[data-view=plain] [data-theme] .tabs button[aria-selected=true]{background:var(--pv-accent-bg)!important;border-color:var(--pv-accent)!important;color:#fff!important}
+html[data-view=plain] .tabs button:before,html[data-view=plain] .tabs button:after{display:none!important}
+html[data-view=plain] .display-toggle{background:var(--pv-raised);border:1px solid var(--pv-line);border-radius:8px;color:var(--pv-text);font:500 14px var(--pv-sans)}
+
+/* The station: a plain viewer, controls and notes. */
+html[data-view=plain] .console{margin-top:10px}
+html[data-view=plain] .lab,html[data-view=plain] [data-theme] .lab{border:1px solid var(--pv-line)!important;border-radius:10px;overflow:hidden;background:var(--pv-panel)!important;box-shadow:none!important}
+html[data-view=plain] .screen{background:#0b0e12!important;box-shadow:none!important;border-color:var(--pv-line)!important}
+html[data-view=plain] .scene-frame{inset:0;left:0;top:0;transform:none;width:100%!important;height:100%;aspect-ratio:auto;background:none!important}
+html[data-view=plain] .scene-frame:before,html[data-view=plain] .holo-mirror{display:none!important}
+html[data-view=plain] .stage{inset:0;top:0;left:0;width:100%;height:100%;transform:none}
+html[data-view=plain] .stage.is-night{box-shadow:none}
+html[data-view=plain] .stage .atom,html[data-view=plain] .stage .flag,html[data-view=plain] .stage .compound{filter:none}
+html[data-view=plain] .screen-label,html[data-view=plain] .selection-chip{background:#0f1318e6!important;border:1px solid var(--pv-line)!important;border-radius:6px;box-shadow:none!important;color:var(--pv-text)!important;font:500 12px/1.4 var(--pv-sans)!important;letter-spacing:0!important;text-transform:none!important}
+
+html[data-view=plain] .room-controls button{border:1px solid var(--pv-line);border-radius:6px;background:#161b22e6;color:var(--pv-text);font:500 12px var(--pv-sans)}
+
+html[data-view=plain] .rail,html[data-view=plain] .dossier,html[data-view=plain] [data-theme] .dossier{background:var(--pv-panel)!important;border:0!important;box-shadow:none!important;color:var(--pv-text)!important}
+html[data-view=plain] .rail{border-bottom:1px solid var(--pv-line)!important}
+html[data-view=plain] .rail:after{display:none}
+html[data-view=plain] .caption,html[data-view=plain] .eyebrow,html[data-view=plain] .status,html[data-view=plain] .readout{font-family:var(--pv-sans);letter-spacing:.04em}
+html[data-view=plain] .rail .eyebrow{display:block;padding:0;background:none!important;border:0!important;box-shadow:none!important;color:var(--pv-accent)!important;font:600 12px/1.4 var(--pv-sans)!important;letter-spacing:.06em}
+html[data-view=plain] .dossier .eyebrow,html[data-view=plain] .dossier .caption,html[data-view=plain] .dossier .facts dt{color:var(--pv-muted)!important}
+html[data-view=plain] .rail h2,html[data-view=plain] .dossier h2{font:600 clamp(20px,1.8vw,26px)/1.2 var(--pv-sans)!important;letter-spacing:0!important;color:var(--pv-text)!important}
+html[data-view=plain] .dossier p,html[data-view=plain] .dossier .facts dd,html[data-view=plain] .atlas-label,html[data-view=plain] .terrain-index,html[data-view=plain] .atlas-source{font-family:var(--pv-sans)!important;font-size:14px;line-height:1.55;color:#c9d2dc!important}
+html[data-view=plain] .dossier a,html[data-view=plain] .credits a{color:var(--pv-accent)!important}
+html[data-view=plain] .control,html[data-view=plain] .choices button,html[data-view=plain] .rail select,html[data-view=plain] #structure,html[data-view=plain] .atlas-label select,html[data-view=plain] .dossier select,html[data-view=plain] .dossier input{background:var(--pv-raised)!important;border:1px solid var(--pv-line)!important;border-radius:6px!important;box-shadow:none!important;color:var(--pv-text)!important;font-family:var(--pv-sans)!important;letter-spacing:0!important}
+html[data-view=plain] .control:hover,html[data-view=plain] .choices button:hover{background:var(--pv-hover)!important}
+html[data-view=plain] .control[aria-pressed=true],html[data-view=plain] .luminous-action,html[data-view=plain] .choices button.correct{background:var(--pv-accent-bg)!important;border-color:var(--pv-accent)!important;color:#fff!important;box-shadow:none!important}
+
+/* Dialogs: the notebook, element index, anatomy parts. */
+html[data-view=plain] .field-journal,html[data-view=plain] .element-index{background:var(--pv-panel)!important;color:var(--pv-text)!important;border:1px solid var(--pv-line)!important;border-radius:12px;box-shadow:0 20px 60px #000a!important}
+html[data-view=plain] .field-journal::backdrop{background:#000b}
+html[data-view=plain] .field-journal h2,html[data-view=plain] .field-journal h3{font:600 26px/1.2 var(--pv-sans)!important;color:var(--pv-text)!important;font-style:normal!important}
+html[data-view=plain] .field-journal .profile-section h3{font-size:19px!important}
+html[data-view=plain] .field-journal-menu{border-color:var(--pv-line)!important}
+html[data-view=plain] .field-journal-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){html[data-view=plain] .field-journal-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html[data-view=plain] .field-journal button,html[data-view=plain] .cabinet-exit,html[data-view=plain] .field-file{background:var(--pv-raised)!important;border:1px solid var(--pv-line)!important;border-radius:6px!important;box-shadow:none!important;color:var(--pv-text)!important;font-family:var(--pv-sans)!important;letter-spacing:0!important}
+html[data-view=plain] .field-journal-menu [aria-pressed=true]{background:var(--pv-accent-bg)!important;border-color:var(--pv-accent)!important;color:#fff!important}
+html[data-view=plain] .field-journal small,html[data-view=plain] .signal-date{font-family:var(--pv-sans)!important;color:var(--pv-muted)!important;letter-spacing:.04em}
+
+/* Fullscreen and footer. */
+html[data-view=plain].deck-expanded .console{background:var(--pv-bg)}
+html[data-view=plain] .footer{color:var(--pv-muted)!important;border-top:1px solid var(--pv-line)!important;font:12px/1.5 var(--pv-sans)!important;letter-spacing:0!important;text-transform:none!important}
+html[data-view=plain] .field-journal *{font-family:var(--pv-sans)!important;font-style:normal!important}
+html[data-view=plain] .field-journal input,html[data-view=plain] .field-journal textarea{background:var(--pv-raised)!important;border:1px solid var(--pv-line)!important;border-radius:6px;color:var(--pv-text)!important}
+@media(max-width:740px){
+  html[data-view=plain] .tabs button,html[data-view=plain] [data-theme] .tabs button,html[data-view=plain] .console-head .tabs button{font-size:clamp(9px,2.7vw,11px)!important;padding:5px 2px!important;border-radius:6px!important}
+  html[data-view=plain] .console-head .tabs .bay-label{font-size:9px!important}
+}
+
+/* Phones: the stations sit in one row that scrolls sideways, so the station
+   itself starts near the top of the screen instead of below four rows of buttons. */
+@media(max-width:640px){
+  html .console-head{grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end}
+  html .console-head .tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:0 12px!important;padding:0 0 2px!important;-webkit-overflow-scrolling:touch}
+  html .console-head .tabs::-webkit-scrollbar{display:none}
+  html .console-head .tab-bay{flex:none!important;margin-left:0!important;padding-left:0!important;border-left:0!important;box-shadow:none!important;scroll-snap-align:start}
+  html .console-head .bay-break{display:none!important}
+  html .console-head .bay-tabs{gap:6px}
+  html .console-head .tabs .bay-tabs button{flex:none!important;flex-direction:row!important;gap:6px!important;padding:0 12px!important;min-height:44px;white-space:nowrap;font-size:14px!important;letter-spacing:0!important}
+  html .console-head .tabs .bay-tabs button .module-icon{width:16px;height:16px}
+  html .console-head .tabs .bay-label{font-size:10px!important;letter-spacing:.08em!important}
+  html .console-head .display-toggle{width:44px;min-height:44px;padding:0;align-self:end}
+  html .console-head .display-toggle span{display:none}
+}
+
+/* "Learn this subject" under the station bar: opens the step-by-step lessons. */
+.learn-strip{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 14px;min-height:44px;box-sizing:border-box;border:1px solid #6b8f7c;border-radius:6px;background:#13211bcc;color:#d9f3e4;font:500 14px/1.3 var(--panel-mono,ui-monospace),monospace;text-decoration:none}
+.learn-strip b{font-weight:600}
+.learn-strip .learn-go{margin-left:auto;white-space:nowrap;color:#a9f0cc}
+.learn-strip:hover,.learn-strip:focus-visible{border-color:#a9f0cc}
+.learn-strip:focus-visible{outline:3px solid #a9f0cc;outline-offset:2px}
+.deck-expanded .learn-strip{display:none}
+html[data-view=plain] .learn-strip{border:1px solid var(--pv-line);border-radius:8px;background:var(--pv-panel);color:var(--pv-text);font:500 14px/1.35 var(--pv-sans)}
+html[data-view=plain] .learn-strip .learn-go{color:var(--pv-accent)}
+html[data-view=plain] .learn-strip:hover{background:var(--pv-hover)}
+
+@media(max-width:740px){
+  .header-actions{gap:6px}
+  
+  
+}
+@media(max-width:400px){
+  html[data-view=plain] header{gap:8px}
+  
+  html[data-view=plain] .header-actions{gap:4px}
+  html[data-view=plain] .field-journal-port{font-size:12.5px;padding:0 7px}
+  
+}
+
+/* Experiments: the notes sheet, saved views and small buttons follow the theme, light or dark. */
+html[data-view=plain] .signal-sheet,html[data-view=plain] .field-paper{background:var(--obs-glass-2,#1a2745)!important;border:1px solid var(--obs-line-2,#34466f)!important;border-radius:10px;box-shadow:none;color:var(--obs-ivory,#f0ece1)!important}
+html[data-view=plain] :is(.signal-sheet,.field-paper) :is(h3,p,blockquote,th,td,label,.signal-field){color:var(--obs-ivory,#f0ece1)!important}
+html[data-view=plain] :is(.signal-sheet,.field-paper) h3{font:500 22px/1.2 var(--obs-serif,Georgia,serif)!important}
+html[data-view=plain] :is(.signal-sheet,.field-paper) :is(p,blockquote){font:400 15px/1.5 var(--obs-sans,system-ui)!important}
+html[data-view=plain] :is(.signal-sheet,.field-paper) a{color:var(--obs-gold-2,#e8c987)!important;font:500 13px/1.5 var(--obs-sans,system-ui)!important}
+html[data-view=plain] .field-paper textarea{background:var(--obs-navy,#0b1324)!important;color:var(--obs-ivory,#f0ece1)!important}
+html[data-view=plain] .field-save{color:var(--obs-text-2,#c3ccd8)!important}
+html[data-view=plain] :is(.signal-secondary,.field-link,.field-pin){background:var(--obs-glass-2,#1a2745)!important;border:1px solid var(--obs-line-2,#34466f)!important;border-radius:8px;color:var(--obs-ivory,#f0ece1)!important;font:500 14px/1.3 var(--obs-sans,system-ui)!important;box-shadow:none}
+html[data-view=plain] .field-pin{border-style:dashed!important}
+html[data-view=plain] .signal-primary{border-radius:8px}
+html[data-view=plain] :is(.signal-progress li,.signal-rack legend,.signal-field,.signal-tested,.signal-exit){color:var(--obs-text-2,#c3ccd8)!important}
+html[data-view=plain] .signal-progress li[aria-current]{color:var(--obs-gold-2,#e8c987)!important;border-color:var(--obs-gold,#d4af6a)}
+html[data-view=plain] :is(.signal-peak strong,.signal-lamp b,.signal-subtitle,.signal-result b){color:var(--obs-gold-2,#e8c987)!important}
+html[data-view=plain] :is(.signal-peak,.signal-lamp){background:var(--obs-glass-2,#1a2745)!important;border:1px solid var(--obs-line-2,#34466f)!important;border-radius:8px;color:var(--obs-ivory,#f0ece1)!important}
+html[data-view=plain] :is(.signal-peak,.signal-lamp)[aria-pressed=true]{border-color:var(--obs-gold,#d4af6a)!important;box-shadow:inset 0 -2px var(--obs-gold,#d4af6a)}
+html[data-view=plain] .signal-result{background:var(--obs-accent-bg,#3a3222)!important;border-left:3px solid var(--obs-gold,#d4af6a)!important;border-radius:4px;color:var(--obs-ivory,#f0ece1)!important}
+html[data-view=plain] .signal-field :is(select,textarea){background:var(--obs-glass-2,#1a2745)!important;color:var(--obs-ivory,#f0ece1)!important;border:1px solid var(--obs-line-2,#34466f)!important;border-radius:8px}
