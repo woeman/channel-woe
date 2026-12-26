@@ -47,7 +47,7 @@
     { id: 'car', name: 'Elsewhere: driving', line: 'Four seasons of road', wow: 3, native: true, path: 'preview/car-world/index.html', query: '',
       styles: [['grand', 'A year on the road', 17], ['hoon', 'Sideways', 4.5], ['sunday', 'Sunday drive', 3.5]] },
     { id: 'gullane', name: 'Gullane Links', line: 'Eighteen holes and a sea wind', wow: 2, native: true, path: 'index.html', query: '',
-      styles: [['round', 'A round at Gullane', 12.8], ['big', 'Big hitter', 4], ['greens', 'Greens', 2.5], ['dusk', 'The links at dusk', 2.5]] },
+      styles: [['round', 'A round at Gullane', 13.5], ['big', 'Big hitter', 4], ['greens', 'Greens', 2.7], ['dusk', 'The links at dusk', 2.5]] },
     { id: 'mahjong', name: 'Mahjong with Confucius', line: 'The master takes the east seat', wow: 2, native: true, path: 'index.html', query: '',
       styles: [['lake', 'Four sages, five hands', 9], ['big', 'Two great hands', 3], ['quick', 'Quick hands', 2], ['garden', 'The garden', 3]] },
     { id: 'soosh', name: 'Soosh', line: 'Dinner is trying to leave', wow: 2, native: true, path: 'index.html', query: '',
