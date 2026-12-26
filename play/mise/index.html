@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU">
+<head><script>window.__TV_GAME="mise";window.__TV_ROOT="./"</script><script src="../../shim/shim.js"></script>
+<meta charset="utf-8">
+<!-- Watch mode (?watch=1, js/watch.js): the game plays itself on a blank, throwaway save. Nothing is read from or written to this device. -->
+<script>if(/[?&]watch=1(&|$)/.test(location.search)){window.WATCH=1;document.documentElement.className="watching";try{Storage.prototype.getItem=()=>null;for(const k of["setItem","removeItem","clear"])Storage.prototype[k]=()=>{}}catch(e){}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mise · restaurant sim</title>
+<meta name="description" content="Mise: two Italian restaurants trading on Sydney time. Watch a service, read the books, and learn what moves the numbers.">
+
+<meta name="theme-color" content="#110d0a">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<!-- Base tokens, fonts and page shell (taken from Margin), then Mise's own look. -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/mise.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/luxe.css">
+<link rel="stylesheet" href="css/cine.css">
+<link rel="stylesheet" href="css/epic.css">
+<link rel="stylesheet" href="css/rivals.css">
+<link rel="stylesheet" href="css/flat.css">
+
+<link rel="stylesheet" href="css/credit.css">
+<link rel="stylesheet" href="css/watch.css">
+</head>
+<body class="mise warm">
+<div class="app"><main id="view"><div class="pad" style="padding-top:40px"><h1>Mise</h1><p class="mute">Opening the restaurants…</p></div></main></div>
+<!-- Load order matters: helpers, the engine, the game layer, the trade paper, the older screens and modes, the game screens, then the router. -->
+<script type="importmap">{"imports":{"three":"./lib/three.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="dropins/dropins.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/bank.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/mise.js"></script>
+<script src="js/pass.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/epic.js"></script>
+<script src="js/karen.js"></script>
+<script src="js/rivals.js"></script>
+<script src="js/webfix.js"></script>
+<script src="js/credit-tutorial.js"></script>
+
+<script src="js/music.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/game.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

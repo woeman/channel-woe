@@ -1,0 +1,1 @@
+var r=()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("Offline support is off:",e));if("serviceWorker"in navigator&&window.isSecureContext){let{dataset:e}=document.body;if(e.screen!=="loading")r();else{let t=new MutationObserver(()=>{e.screen!=="loading"&&(t.disconnect(),r())});t.observe(document.body,{attributeFilter:["data-screen"]})}}
